@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chúc mừng bạn tốt Nghiệp</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      display: flex; justify-content: center; align-items: center;
+      min-height: 100vh; background: linear-gradient(135deg,#a18cd1,#fbc2eb);
+      font-family: 'Segoe UI', Tahoma, sans-serif; overflow: hidden; padding: 20px;
+    }
+    .container { text-align: center; }
+    .envelope-wrapper { width:300px; height:200px; margin:40px auto; position:relative; }
+    .envelope { width:100%; height:100%; background:#fff; border:2px solid #d3cce3; border-radius:8px; position:relative; }
+    .flap { position:absolute; top:0; left:0; width:100%; height:100%; background:#e0c3fc;
+      clip-path:polygon(0 0,50% 50%,100% 0); transform-origin:top; transition:transform 1s ease-in-out; z-index:2; }
+    .seal { position:absolute; top:20px; right:20px; width:50px; height:50px; background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+      border-radius:50%; display:flex; justify-content:center; align-items:center; box-shadow:0 0 15px rgba(255,154,158,.8); }
+    .from-to { position:absolute; bottom:10px; left:15px; right:15px; display:flex; justify-content:space-between;
+      font-size:14px; font-weight:bold; font-family:'Courier New', monospace; color:#555; }
+    .letter { position:absolute; top:0; left:50%; transform:translateX(-50%); width:300px; height:300px;
+      background:linear-gradient(to bottom,#fff6e6,#fffaf0); border-radius:15px; padding:30px; box-shadow:0 10px 40px rgba(0,0,0,.2);
+      opacity:0; transition:all 1s ease .5s; z-index:1; }
+    .message { font-size:18px; color:#444; text-align:center; line-height:1.6;
+      min-height:120px; max-height:180px; white-space:pre-wrap; overflow:hidden;
+      border-right:0.5px solid #444; animation:blinkCursor .7s infinite;
+      display:inline-block; vertical-align:bottom; }
+    @keyframes blinkCursor { from,to{border-color:transparent;} 50%{border-color:#444;} }
+    .open .flap { transform:rotateX(-180deg); }
+    .open ~ .letter { top:250px; opacity:1; }
+    .open-button {
+      position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #ff758c;
+  color: #fff;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  transition: 0.3s;
+  z-index: 10; /* tăng cao để nút nằm trên flap */ }
+    .instruction { margin-top:20px; color:rgba(255,255,255,.8); font-size:1.2rem; animation:blink 2s infinite; }
+    @keyframes blink {0%,100%{opacity:1;} 50%{opacity:.3;} }
+    .message-container { margin-top:500px; color:#fff; font-size:1.5rem; opacity:0; transition:opacity 1.5s ease; }
+    .message-container.show { opacity:1; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1 class="title">Thư Chúc Mừng Tốt Nghiệp</h1>
+    <div class="envelope-wrapper">
+      <div class="envelope" id="envelope">
+        <div class="flap"></div>
+        <div class="seal"><i class="fas fa-heart"></i></div>
+        <div class="from-to">
+          <div>From: Xuân Tiến</div>
+          <div>To: Đình Quang</div>
+        </div>
+      </div>
+      <div class="letter" id="letter">
+        <div class="message" id="message"></div>
+      </div>
+    </div>
+    <button class="open-button" id="openButton"><i class="fas fa-envelope-open-text"></i> Mở thư</button>
+    <div class="instruction">↓ Nhấn mở thư để đọc lời chúc của tau hi ↓</div>
+    <div class="message-container" id="additionalMessage">
+      <p>Chúc bạn tui luôn vững bước trên con đường mình đã chọn và gặt hái nhiều thành công!</p>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const envelope = document.getElementById('envelope');
+      const openButton = document.getElementById('openButton');
+      const message = document.getElementById('message');
+      const additionalMessage = document.getElementById('additionalMessage');
+
+      const longMessage = `🎓 Lời đầu tiên tau chúc mừng mi cũng đã hoàn thành chặng đường đại học một cách mỹ mãn hi! 🎉  
+
+Tính ra bạn thân từng nớ năm mà đây chắc lần đầu chúc xướt mướt hè?
+Chúc mừng mi khép lại một chương quan trọng trong cuộc đời, 
+và bắt đầu một hành trình mới đầy hứa hẹn hi.
+Chắc chắn phía trước sẽ có những lúc khó khăn, áp lực đè nặng,
+ nhưng mong mi vẫn kiên trì và mạnh mẽ vượt qua.  
+
+Hãy luôn giữ vững niềm tin vào bản thân của mi.  
+Con đường phía trước chắc chắn còn nhiều thử thách, 
+nhưng cũng sẽ đầy ắp cơ hội và niềm vui dành cho mi thôi!  
+Tau mong rằng hành trình mới sẽ đưa mi đến những ước mơ lớn hơn,  
+và mỗi ngày đều tràn ngập tiếng cười, hạnh phúc và thành công ❤️
+
+Tau vẫn sẽ luôn ở đây để ủng hộ và đồng hành cùng mi.
+Tau chỉ biết chúc mi tất cả thôi, bạn thân!
+Bạn thân,
+Nguyễn Xuân Tiến 🎉
+`;
+
+      const paragraphs = longMessage.split("\n\n");
+      let currentParagraph = 0;
+
+      function typeWriterEffect(text, callback) {
+        let i = 0;
+        message.textContent = "";
+        function typing() {
+          if (i < text.length) {
+            message.textContent += text.charAt(i);
+            i++;
+            setTimeout(typing, 50);
+          } else {
+            setTimeout(callback, 1500);
+          }
+        }
+        typing();
+      }
+
+      function showParagraphs() {
+        if (currentParagraph < paragraphs.length) {
+          typeWriterEffect(paragraphs[currentParagraph], () => {
+            message.textContent = "";
+            currentParagraph++;
+            showParagraphs();
+          });
+        } else {
+          additionalMessage.classList.add('show');
+        }
+      }
+
+      openButton.addEventListener('click', function(e) {
+        e.stopPropagation();
+        // đặt thời điểm mở thư: 21h ngày mai
+        const now = new Date();
+        const target = new Date();
+        target.setDate(now.getDate() + 1);
+        target.setHours(21, 0, 0, 0);
+
+        
+
+        envelope.classList.add('open');
+        openButton.style.display = 'none';
+        document.querySelector('.instruction').style.display = 'none';
+        setTimeout(() => { showParagraphs(); }, 1000);
+      });
+    });
+  </script>
+</body>
+</html>
